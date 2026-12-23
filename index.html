@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#090d18">
+    <meta name="description" content="Explora y mira canales de televisión en OneTV.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="./icons/onetv.svg">
+    <link rel="stylesheet" href="./styles/app.css">
+    <title>OneTV — Televisión en directo</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="OneTV inicio">
+          <img src="./icons/onetv.svg" alt="" width="42" height="42">
+          <span>One<span class="brand-accent">TV</span></span>
+        </a>
+        <div class="sidebar-label">TU TELEVISIÓN</div>
+        <nav class="navigation" aria-label="Secciones">
+          <button class="nav-button active" type="button" data-view="all">
+            <span class="nav-symbol" aria-hidden="true">▦</span> Explorar
+          </button>
+          <button class="nav-button" type="button" data-view="favorites">
+            <span class="nav-symbol" aria-hidden="true">♡</span> Mis favoritos
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="live-indicator" aria-hidden="true"></span>
+          <span>Canales en directo</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="heading">
+            <p class="eyebrow">UNA VENTANA AL MUNDO</p>
+            <h1 id="pageTitle">Explora canales</h1>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Buscar canales</span>
+            <input id="searchInput" type="search" placeholder="Buscar canal o país..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+        </header>
+
+        <section class="toolbar" aria-label="Filtros de canales">
+          <div class="filter-group" id="categoryFilters" role="group" aria-label="Categorías">
+            <button class="filter-chip selected" type="button" data-category="all">Todos</button>
+            <button class="filter-chip" type="button" data-category="news">Noticias</button>
+            <button class="filter-chip" type="button" data-category="sports">Deportes</button>
+            <button class="filter-chip" type="button" data-category="entertainment">Entretenimiento</button>
+            <button class="filter-chip" type="button" data-category="music">Música</button>
+            <button class="filter-chip" type="button" data-category="kids">Infantil</button>
+          </div>
+          <label class="country-select-label" hidden>
+            <span class="visually-hidden">Filtrar por país</span>
+            <select id="countrySelect" aria-label="Filtrar por país">
+              <option value="">Todos los países</option>
+            </select>
+          </label>
+        </section>
+
+        <div class="catalog-heading">
+          <p id="resultCount" aria-live="polite">Conectando con la guía...</p>
+          <button class="text-button" id="reloadButton" type="button">Actualizar guía</button>
+        </div>
+        <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
+        <section class="channel-grid" id="channelGrid" aria-label="Canales"></section>
+        <button class="load-more" id="loadMoreButton" type="button" hidden>Mostrar más canales</button>
+        <footer class="footer-note">
+          La disponibilidad y los derechos de cada emisión dependen de su fuente original.
+        </footer>
+      </main>
+    </div>
+
+    <dialog class="player-dialog" id="playerDialog" aria-labelledby="playerTitle">
+      <div class="player-header">
+        <div>
+          <p class="eyebrow">EN DIRECTO</p>
+          <h2 id="playerTitle">Canal</h2>
+          <p class="player-country" id="playerCountry"></p>
+        </div>
+        <button class="close-player" id="closePlayerButton" type="button" aria-label="Cerrar reproductor">×</button>
+      </div>
+      <div class="video-frame">
+        <video id="videoPlayer" controls playsinline autoplay></video>
+        <div class="video-placeholder" id="videoPlaceholder">
+          <span class="play-mark" aria-hidden="true">▶</span>
+          <span id="videoStatus">Conectando con la señal...</span>
+        </div>
+      </div>
+      <p class="player-help" id="playerHelp">La reproducción depende de la disponibilidad y compatibilidad del enlace.</p>
+    </dialog>
+
+    <script src="./vendor/hls.min.js"></script>
+    <script src="./vendor/capacitor.js"></script>
+    <script src="./vendor/capacitor-video-player.js"></script>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

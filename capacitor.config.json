@@ -1,0 +1,8 @@
+{
+  "appId": "com.onetv.app",
+  "appName": "OneTV",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

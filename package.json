@@ -1,0 +1,23 @@
+{
+  "name": "onetv",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OneTV: canales de television en streaming",
+  "type": "module",
+  "scripts": {
+    "prepare:web": "node ./scripts/prepare-web.mjs",
+    "test": "node --test",
+    "android:add": "npm run prepare:web && cap add android",
+    "android:sync": "npm run prepare:web && cap sync android",
+    "android:open": "npm run android:sync && cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/core": "^8.6.3",
+    "@capgo/capacitor-video-player": "^8.3.3",
+    "hls.js": "^1.6.15"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.3"
+  }
+}
